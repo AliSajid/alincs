@@ -8,10 +8,20 @@ name = "alincs"
 version = "1.0.0-next.1"
 edition = "2021"
 readme = "README.md"
-description = ""
+authors = ["Ali Sajid Imami <395482+AliSajid@users.noreply.github.com>"]
+categories = [
+    "command-line-utilities",
+    "science",
+    "web-programming::http-server",
+]
+description = "A REST API Server to access differential gene expression data from the LINCS project"
+documentation = "https://docs.rs/crate/alincs"
 rust-version = "1.78.0"
-repository = "https://github.com/${gh_user}/${project-name}"
+repository = "https://github.com/AliSajid/alincs"
+homepage = "https://aliimami.com/alincs"
 license = "MIT OR Apache-2.0"
+publish = false
+keywords = ["bioinformatics", "LINCS", "transcriptomics"]
 
 [lib]
 name = "alincs_lib"
@@ -19,26 +29,33 @@ path = "src/alincs_lib/lib.rs"
 crate-type = ["lib"]
 
 [[bin]]
-name = "alincs"
+name = "alincs-server"
 path = "src/alincs/main.rs"
 
 [dependencies]
-clap = { version = "4", features = ["string", "unicode", "derive"] }
-anyhow = { version = "1", features = ["backtrace"] }
-color-eyre = "0.6"
+anyhow = { version = "1.0.97", features = ["backtrace"] }
+axum = "0.8.1"
+axum-test = "17.2.0"
+clap = { version = "4.5.31", features = ["string", "unicode", "derive", "env"] }
+color-eyre = "0.6.3"
+serde = { version = "1.0.218", features = ["derive"] }
+serde_json = "1.0.140"
+tokio = { version = "1.43.0", features = ["full"] }
+tracing = "0.1.41"
+tracing-subscriber = { version = "0.3.19" }
 
 [dev-dependencies]
-rstest = "0.18"
+rstest = "0.25"
 
 [profile.dev]
 opt-level = 1
 debug = true
 
 [profile.release]
-opt-level = 'z' # Optimize for size
-lto = true # Enable link-time optimization
+opt-level = 'z'   # Optimize for size
+lto = true        # Enable link-time optimization
 codegen-units = 1 # Compile the whole crate at once
-panic = "abort" # Abort on panic
+panic = "abort"   # Abort on panic
 strip = "symbols" # Strip debug symbols
 
 ### Specify / Override the specific lints
