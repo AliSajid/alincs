@@ -1,12 +1,13 @@
 <!--
-SPDX-FileCopyrightText: 2023 - 2024 Ali Sajid Imami
+SPDX-FileCopyrightText: 2024 - 2025 Ali Sajid Imami
 
 SPDX-License-Identifier: Apache-2.0
 SPDX-License-Identifier: MIT
 -->
+
 <!-- vale Google.FirstPerson = NO -->
 <!-- omit in toc -->
-# Contributing to Alincs
+# Contributing to aLINCS
 
 <!-- vale Google.Exclamation = NO -->
 Thank you for taking your time to contribute to this project! Your efforts are greatly appreciated. ❤️
@@ -45,7 +46,7 @@ If you then still feel the need to ask a question and need clarification, we rec
 
 - Open an [Issue](https://github.com/${gh_user}/${project-name}/issues/new).
 - Provide as much context as you can about what you're running into.
-- Provide project and platform versions (`rustc -V`, etc), depending on what seems relevant.
+- Provide project and platform versions (`rustc -V`, etc.), depending on what seems relevant.
 
 We then take care of the issue as soon as possible.
 
@@ -69,7 +70,7 @@ A good bug report shouldn't leave others needing to chase you up for more inform
 - Make sure that you are using the latest version.
 - Determine if your bug is really a bug and not an error on your side e.g. using incompatible environment components/versions (If you are looking for support, you might want to check [this section](#i-have-a-question)).
 - To see if other users have experienced (and potentially already solved) the same issue you are having, check if there is not already a bug report existing for your bug or error in the [bug tracker](https://github.com/${gh_user}/${project-name}/issues?q=label%3Abug).
-- Also make sure to search the internet (including Stack Overflow) to see if users outside of the GitHub community have discussed the issue.
+- Also make sure to search the internet (including Stack Overflow) to see if users outside the GitHub community have discussed the issue.
 - Collect information about the bug:
   - Stack trace (Traceback). We use RUST_BACKTRACE=1 to get a full stack trace.
   - OS, Platform and Version (Windows, Linux, macOS, x86, ARM)
@@ -114,7 +115,7 @@ Enhancement suggestions are tracked as [GitHub issues](https://github.com/AliSaj
 - Use a **clear and descriptive title** for the issue to identify the suggestion.
 - Provide a **step-by-step description of the suggested enhancement** in as many details as possible.
 - **Describe the current behavior** and **explain which behavior you expected to see instead** and why. At this point you can also tell which alternatives do not work for you.
-- You may want to **include screenshots and animated GIFs** which help demonstrate the steps or point out the part which the suggestion is related to. You can use [this tool](https://www.cockos.com/licecap/) to record GIFs on macos and Windows, and [this tool](https://github.com/colinkeenan/silentcast) or [this tool](https://github.com/GNOME/byzanz) on Linux. <!-- this should only be included if the project has a GUI -->
+- You may want to **include screenshots and animated GIFs** which help demonstrate the steps or point out the part which the suggestion is related to. You can use [this tool](https://www.cockos.com/licecap/) to record GIFs on macOS and Windows, and [this tool](https://github.com/colinkeenan/silentcast) or [this tool](https://github.com/GNOME/byzanz) on Linux. <!-- this should only be included if the project has a GUI -->
 - **Explain why this enhancement would be useful** to most `aaprop` users. You may also want to point out the other projects that solved it better and which could serve as inspiration.
 
 ### Your First Code Contribution

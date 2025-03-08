@@ -1,10 +1,9 @@
 <!--
-SPDX-FileCopyrightText: 2023 - 2024 Ali Sajid Imami
+SPDX-FileCopyrightText: 2024 - 2025 Ali Sajid Imami
 
 SPDX-License-Identifier: Apache-2.0
 SPDX-License-Identifier: MIT
 -->
-
 
 # Contributor Covenant Code of Conduct
 
@@ -13,7 +12,7 @@ SPDX-License-Identifier: MIT
 We as members, contributors, and leaders pledge to make participation in our
 community a harassment-free experience for everyone, regardless of age, body
 size, visible or invisible disability, ethnicity, sex characteristics, gender
-identity and expression, level of experience, education, socio-economic status,
+identity, and expression, level of experience, education, socio-economic status,
 nationality, personal appearance, race, caste, color, religion, or sexual
 identity and orientation.
 
@@ -41,8 +40,10 @@ Examples of unacceptable behavior include:
 * Public or private harassment
 * Publishing others' private information, such as a physical or email address,
   without their explicit permission
+<!-- vale Google.Passive = OFF -->
 * Other conduct which could reasonably be considered inappropriate in a
   professional setting
+<!-- vale Google.Passive = ON -->
 
 ## Enforcement Responsibilities
 

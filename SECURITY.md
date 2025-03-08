@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: 2023 - 2024 Ali Sajid Imami
+SPDX-FileCopyrightText: 2024 - 2025 Ali Sajid Imami
 
 SPDX-License-Identifier: Apache-2.0
 SPDX-License-Identifier: MIT
@@ -13,9 +13,7 @@ We support the following versions of `alincs`
 
 | Version | Supported          |
 | ------- | ------------------ |
-| v2.x    | :white_check_mark: |
-| v1.x    | :x:                |
-| v0.x    | :x:                |
+| v0.x    | ✅                |
 
 ## Reporting a Vulnerability
 
