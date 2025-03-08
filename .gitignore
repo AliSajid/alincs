@@ -33,3 +33,6 @@ meta/vale-styles/**/*
 
 # Special Ignore File
 package_version_to_delete
+
+# Ignore the local copy of the database
+db/*.db
