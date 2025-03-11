@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2022 - 2024 Ali Sajid Imami
+# SPDX-FileCopyrightText: 2024 - 2025 Ali Sajid Imami
 #
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-License-Identifier: MIT
@@ -22,7 +22,7 @@ jobs:
         strategy:
             matrix:
                 bin:
-                    - {{project-name}}
+                    - alincs-server
                 build:
                     # alphabatized by target
                     - os: ubuntu-latest
