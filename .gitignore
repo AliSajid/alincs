@@ -38,3 +38,9 @@ package_version_to_delete
 db/*.db
 db/*.db-wal
 db/*.db-shm
+
+# bacon output file for the neovim extension
+.bacon-locations
+
+# Unignore the specific files
+!lib/

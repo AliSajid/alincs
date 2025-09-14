@@ -34,6 +34,7 @@ pub struct ErrorResponse {
 }
 
 #[instrument]
+#[expect(clippy::missing_errors_doc)]
 pub async fn get_root() -> Result<(StatusCode, Json<RootResponse>), Json<ErrorResponse>> {
     event!(Level::INFO, "GET / called");
     let response = RootResponse {

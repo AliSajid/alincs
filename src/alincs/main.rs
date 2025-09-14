@@ -5,7 +5,7 @@
 
 mod cli;
 
-use alincs_lib::create_router;
+use alincs::create_router;
 use clap::Parser;
 use cli::Cli;
 use tracing_subscriber::FmtSubscriber;
