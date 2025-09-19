@@ -47,6 +47,7 @@ db/*.db-shm
 
 # Ignore local html file
 api/index.html
+api/index.html
 
 # Unignore the specific files
 !lib/
