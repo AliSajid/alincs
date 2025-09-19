@@ -1,0 +1,76 @@
+// SPDX-FileCopyrightText: 2024 - 2025 Ali Sajid Imami
+//
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
+
+// TimePoint Lookup Table
+// Stores allowed units for time points in experiments.
+Table TimePointInfoLookup {
+  ID integer [pk, not null, increment, note: 'Primary key for time point unit']
+  TimePointValue integer [not null, note: 'Integer value for the time point']
+  TimePointUnit text [unique, not null, note: 'Unit of time, e.g., "h" for hours, "m" for minutes']
+}
+
+// Concentration Lookup Table
+// Stores allowed units for concentration values in experiments.
+Table ConcentrationInfoLookup {
+  ID integer [pk, not null, increment, note: 'Primary key for concentration unit']
+  ConcentrationValue real [not null, note: 'Value of the Concentration']
+  ConcentrationUnit text [not null, note: 'Unit of concentration, e.g., "uM" for micromolar, "nM" for nanomolar']
+  StandardConcentrationValue real [not null, note: 'Standardized Concentration value with up or downscaling']
+  StandardConcentrationUnit text [not null, note: 'Unit of concentration, e.g., "uM" for micromolar, "nM" for nanomolar']
+}
+
+// EntityType Lookup Table
+// Represents types of entities tested in experiments.
+Table EntityTypeLookup {
+  ID integer [pk, not null, increment, note: 'Primary key for entity type']
+  Type text [unique, not null, note: 'Type of entity, i.e., "Chemical Perturbagen", "Knockdown", "Overexpression"']
+  TypeCode text [unique, not null, note: 'Short code for the entity type i.e. "CP", "OE" or "KD"']
+}
+
+// Gene Metadata Table
+// Stores the metadata specific to a gene, tying it to a canonical ID
+Table GeneMetadata {
+  ID integer [pk, not null, increment, note: 'Primary key for canonical gene metadata']
+  HGNCID text [note: 'HUGO Gene Nomenclature Committee ID for the canonical symbol']
+  EnsemblID text [note: 'Ensembl database identifier for gene annotations']
+  EntrezID integer [note: 'Entrez database identifier for the gene']
+  CanonicalSymbol text [not null, unique, note: 'Canonical gene symbol used in returned results']
+  CanonicalDescription text [note: 'Standardized description of the gene for display in results']
+  Chromosome text [note: 'Chromosome location of the gene, compatible with unusual chromosome designations']
+  ChromosomeLocation text [note: 'Detailed chromosomal location (e.g., "q21.1")']
+
+}
+
+// Signature Metadata Table
+// Stores the details of each signature, including cell lines, time points and concentrations
+Table SignatureMetadata {
+  ID integer [pk, not null, increment, note: 'Primary key for signature metadata']
+  iLINCSID text [not null, unique, note: 'Unique identifier for LINCS signatures']
+  CellLine text [note: 'Cell line used in the LINCS experiment']
+  TimePointInfoID integer [ref: > TimePointInfoLookup.ID, default: 1, note: 'Foreign key linking to time point unit lookup']
+  Exemplar boolean [default: false, note: 'Indicates if this signature is an exemplar signature']
+  ConcentrationInfoID integer [ref: > ConcentrationInfoLookup.ID, default: 1, note: 'Foreign key linking to concentration unit lookup']
+  EntityName text [note: 'Entity or compound tested in the experiment']
+  EntityTypeID integer [ref: > EntityTypeLookup.ID, note: 'Foreign key linking to entity type lookup table']
+}
+
+// Gene Identifiers Table
+// Stores aliases and alternative symbols for genes to be used for search queries.
+Table GeneIdentifiers {
+  ID integer [pk, not null, increment, note: 'Primary key for unique gene identifier alias']
+  CanonicalID integer [ref: > GeneMetadata.ID, note: 'Reference to GeneMetadata for linking to the canonical symbol and description']
+  Symbol text [note: 'Alternative symbol or alias for gene (e.g., an older or variant symbol)']
+  Description text [note: 'Description of the gene associated with this alias']
+}
+
+// Signature Data Table
+// Records gene expression changes associated with LINCS signatures.
+Table SignatureData {
+  ID integer [pk, not null, increment, note: 'Primary key for gene expression data related to LINCS signatures']
+  SignatureID integer [not null, ref: > SignatureMetadata.ID, note: 'Foreign key linking to signature metadata']
+  CanonicalGeneID integer [not null, ref: > GeneMetadata.ID, note: 'Foreign key linking to GeneIdentifiers for gene aliases']
+  ExpressionValue real [note: 'Differential expression value (i.e. log fold-change)']
+  ExpressionSignificance real [note: 'Statistical significance of expression change (i.e. p-value)']
+}

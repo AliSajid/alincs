@@ -42,5 +42,11 @@ db/*.db-shm
 # bacon output file for the neovim extension
 .bacon-locations
 
+# Ignore vscode files
+.vscode/
+
+# Ignore local html file
+api/index.html
+
 # Unignore the specific files
 !lib/
